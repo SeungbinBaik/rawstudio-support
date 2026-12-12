@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RawStudioで、フィルムの色づくりからRAW現像・部分補正まで。">
+<title>RawStudio — フィルムの色を、自分の写真に</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101412;color:#f6f6f1;font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+main{max-width:58rem;margin:auto;padding:2rem 1.25rem 3rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;align-items:center}
+.eyebrow{margin:0;font-weight:700;letter-spacing:.12em;color:#c1dfa2}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.23;margin:.5em 0}
+p{color:#d2d8d3}
+.cta{display:inline-block;background:#d2eeaf;color:#152015;padding:.85rem 1.15rem;border-radius:.6rem;font-weight:750;text-decoration:none}
+.note{font-size:.875rem}
+figure{margin:0}
+img{width:100%;display:block;border-radius:.85rem;aspect-ratio:9/16;object-fit:cover}
+figcaption{color:#d2d8d3;font-size:.875rem;margin-top:.4rem}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:34rem;margin:2rem auto}
+footer{margin-top:2rem;color:#b9c5bd}
+footer a{color:inherit}
+@media(max-width:40rem){main{padding-top:1.2rem}.hero{grid-template-columns:1fr}.hero figure{max-width:21rem;margin:auto}.hero figure img{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div>
+<p class="eyebrow">RAWSTUDIO / FILM LOOKS</p>
+<h1>フィルムの色を、<br>自分の写真に。</h1>
+<p>夜の光がにじむCS800T。肌をやわらかく見せるP400。108種類のルックを試して、好みの強さに調整できます。</p>
+<a class="cta store" href="https://apps.apple.com/jp/app/id6814066455?ppid=6eed36d2-a359-4759-b7f5-c98a2008d28e&amp;pt=128049944&amp;ct=rs_jp_ig_reels_film_v3&amp;mt=8">App Storeで見る</a>
+<p class="note">無料ダウンロード・アプリ内課金あり</p>
+</div>
+<figure><img id="hero-photo" width="630" height="1120" src="night.jpg" alt="RawStudioのCS800Tを適用した、雨上がりの夜の路地"><figcaption id="hero-caption">CS800T · 夜の光と色を印象的に</figcaption></figure>
+</section>
+<div class="looks">
+<figure><img width="630" height="1120" loading="lazy" src="night.jpg" alt="CS800Tを適用した夜景"><figcaption>CS800T · 夜景</figcaption></figure>
+<figure><img width="630" height="1120" loading="lazy" src="portrait.jpg" alt="P400を適用した自然光のポートレート"><figcaption>P400 · ポートレート</figcaption></figure>
+</div>
+<h2>色づくりの、その先も。</h2>
+<p>ハイライトの白飛びを確認したり、マスクで一部分だけを補正したり。RAW現像から仕上げまで、RawStudioひとつで。</p>
+<a class="cta store" href="https://apps.apple.com/jp/app/id6814066455?ppid=6eed36d2-a359-4759-b7f5-c98a2008d28e&amp;pt=128049944&amp;ct=rs_jp_ig_reels_film_v3&amp;mt=8">App Storeで見る</a>
+<footer><p class="note">作例：生成画像をRawStudioで処理。</p><a href="../../">サポート</a> · <a href="../../privacy.html">プライバシー</a></footer>
+</main>
+<script>
+const style=new URLSearchParams(location.search).get('look');
+if(style==='night'||style==='portrait'){
+  const token=style==='night'?'rs_jp_ig_reels_night_v3':'rs_jp_ig_reels_portrait_v3';
+  for(const button of document.querySelectorAll('.store')){
+    const url=new URL(button.href);url.searchParams.set('ct',token);button.href=url;
+  }
+  if(style==='portrait'){
+    const photo=document.getElementById('hero-photo');
+    photo.src='portrait.jpg';
+    photo.alt='RawStudioのP400を適用した自然光のポートレート';
+    document.getElementById('hero-caption').textContent='P400 · 肌の色をやわらかく';
+  }
+}
+</script>
+</body>
+</html>
