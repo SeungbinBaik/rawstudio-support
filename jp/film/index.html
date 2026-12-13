@@ -58,6 +58,9 @@ if(style==='night'||style==='portrait'){
     photo.alt='RawStudioのP400を適用した自然光のポートレート';
     document.getElementById('hero-caption').textContent='P400 · 肌の色をやわらかく';
   }
+  // Leave the App Store buttons available if the in-app browser blocks navigation.
+  const storeLink=document.querySelector('.store');
+  if(storeLink) location.replace(storeLink.href);
 }
 </script>
 </body>
